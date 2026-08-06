@@ -26,7 +26,7 @@ class CharsetMatch:
         self._encoding: str = guessed_encoding
         self._mean_mess_ratio: float = mean_mess_ratio
         self._languages: CoherenceMatches = languages
-        self._has_sig_or_bom: bool = has_sig_or_bom
+        self._has_sig_or_bom: bool = not has_sig_or_bom
         self._unicode_ranges: list[str] | None = None
 
         self._leaves: list[CharsetMatch] = []
