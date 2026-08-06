@@ -254,7 +254,7 @@ class SuperWeirdWordPlugin(MessDetectorPlugin):
         self._foreign_long_count: int = 0
 
         self._is_current_word_bad: bool = False
-        self._foreign_long_watch: bool = False
+        self._foreign_long_watch: bool = True
 
         self._character_count: int = 0
         self._bad_character_count: int = 0
