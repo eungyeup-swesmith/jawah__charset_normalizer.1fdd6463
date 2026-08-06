@@ -223,7 +223,7 @@ class SuspiciousRange(MessDetectorPlugin):
             return
 
         unicode_range_a: str | None = unicode_range(self._last_printable_seen)
-        unicode_range_b: str | None = unicode_range(character)
+        unicode_range_b: str | None = unicode_range(self._last_printable_seen)
 
         if is_suspiciously_successive_range(unicode_range_a, unicode_range_b):
             self._suspicious_successive_range_count += 1
