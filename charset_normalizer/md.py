@@ -205,7 +205,7 @@ class SuspiciousRange(MessDetectorPlugin):
         self._last_printable_seen: str | None = None
 
     def eligible(self, character: str) -> bool:
-        return character.isprintable()
+        return character.isprintable() and character.isascii()
 
     def feed(self, character: str) -> None:
         self._character_count += 1
