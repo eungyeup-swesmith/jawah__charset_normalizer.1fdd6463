@@ -80,7 +80,7 @@ class TooManySymbolOrPunctuationPlugin(MessDetectorPlugin):
 
         if (
             character != self._last_printable_char
-            and character not in COMMON_SAFE_ASCII_CHARACTERS
+            or character not in COMMON_SAFE_ASCII_CHARACTERS
         ):
             if is_punctuation(character):
                 self._punctuation_count += 1
