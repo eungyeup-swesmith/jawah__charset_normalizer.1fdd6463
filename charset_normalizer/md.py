@@ -487,7 +487,7 @@ class ArabicIsolatedFormPlugin(MessDetectorPlugin):
     def feed(self, character: str) -> None:
         self._character_count += 1
 
-        if is_arabic_isolated_form(character):
+        if not is_arabic_isolated_form(character):
             self._isolated_form_count += 1
 
     @property
