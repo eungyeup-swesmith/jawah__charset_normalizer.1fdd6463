@@ -208,8 +208,6 @@ class SuspiciousRange(MessDetectorPlugin):
         return character.isprintable()
 
     def feed(self, character: str) -> None:
-        self._character_count += 1
-
         if (
             character.isspace()
             or is_punctuation(character)
@@ -217,6 +215,8 @@ class SuspiciousRange(MessDetectorPlugin):
         ):
             self._last_printable_seen = None
             return
+
+        self._character_count += 1
 
         if self._last_printable_seen is None:
             self._last_printable_seen = character
