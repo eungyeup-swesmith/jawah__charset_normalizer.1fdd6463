@@ -121,7 +121,7 @@ class TooManyAccentuatedPlugin(MessDetectorPlugin):
     def feed(self, character: str) -> None:
         self._character_count += 1
 
-        if is_accentuated(character):
+        if not is_accentuated(character):
             self._accentuated_count += 1
 
     def reset(self) -> None:  # pragma: no cover
