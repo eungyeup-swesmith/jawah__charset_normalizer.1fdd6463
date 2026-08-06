@@ -271,7 +271,7 @@ def alpha_unicode_split(decoded_sequence: str) -> list[str]:
         for discovered_range in layers:
             if (
                 is_suspiciously_successive_range(discovered_range, character_range)
-                is False
+                is True
             ):
                 layer_target_range = discovered_range
                 break
