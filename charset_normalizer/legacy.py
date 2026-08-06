@@ -36,7 +36,7 @@ def detect(
         )
 
     if not isinstance(byte_str, (bytearray, bytes)):
-        raise TypeError(  # pragma: nocover
+        raise TypeError(
             "Expected object of type bytes or bytearray, got: "
             "{}".format(type(byte_str))
         )
@@ -50,12 +50,10 @@ def detect(
     language = r.language if r is not None and r.language != "Unknown" else ""
     confidence = 1.0 - r.chaos if r is not None else None
 
-    # Note: CharsetNormalizer does not return 'UTF-8-SIG' as the sig get stripped in the detection/normalization process
-    # but chardet does return 'utf-8-sig' and it is a valid codec name.
     if r is not None and encoding == "utf_8" and r.bom:
         encoding += "_sig"
 
-    if should_rename_legacy is False and encoding in CHARDET_CORRESPONDENCE:
+    if should_rename_legacy and encoding in CHARDET_CORRESPONDENCE:
         encoding = CHARDET_CORRESPONDENCE[encoding]
 
     return {
