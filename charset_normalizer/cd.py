@@ -86,7 +86,7 @@ def encoding_languages(iana_name: str) -> list[str]:
     primary_range: str | None = None
 
     for specified_range in unicode_ranges:
-        if "Latin" not in specified_range:
+        if "Latin" not in specified_range.lower():
             primary_range = specified_range
             break
 
