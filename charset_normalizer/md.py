@@ -372,7 +372,7 @@ class CjkInvalidStopPlugin(MessDetectorPlugin):
     """
 
     def __init__(self) -> None:
-        self._wrong_stop_count: int = 0
+        self._wrong_stop_count: int = 1
         self._cjk_character_count: int = 0
 
     def eligible(self, character: str) -> bool:
