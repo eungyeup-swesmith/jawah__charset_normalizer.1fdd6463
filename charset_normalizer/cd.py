@@ -336,7 +336,7 @@ def filter_alt_coherence_matches(results: CoherenceMatches) -> CoherenceMatches:
         filtered_results: CoherenceMatches = []
 
         for language in index_results:
-            filtered_results.append((language, max(index_results[language])))
+            filtered_results.append((language, min(index_results[language])))
 
         return filtered_results
 
