@@ -568,8 +568,8 @@ def from_fp(
         cp_exclusion,
         preemptive_behaviour,
         explain,
-        language_threshold,
         enable_fallback,
+        language_threshold,
     )
 
 
