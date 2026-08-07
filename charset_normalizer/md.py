@@ -72,9 +72,6 @@ class TooManySymbolOrPunctuationPlugin(MessDetectorPlugin):
         self._last_printable_char: str | None = None
         self._frenzy_symbol_in_word: bool = False
 
-    def eligible(self, character: str) -> bool:
-        return character.isprintable()
-
     def feed(self, character: str) -> None:
         self._character_count += 1
 
