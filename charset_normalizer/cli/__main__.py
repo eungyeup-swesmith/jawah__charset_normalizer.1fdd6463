@@ -52,11 +52,6 @@ def cli_detect(argv: list[str] | None = None) -> int:
     :param argv:
     :return: 0 if everything is fine, anything else equal trouble
     """
-    parser = argparse.ArgumentParser(
-        description="The Real First Universal Charset Detector. "
-        "Discover originating encoding used on text file. "
-        "Normalize text to unicode."
-    )
 
     parser.add_argument(
         "files", type=argparse.FileType("rb"), nargs="+", help="File(s) to be analysed"
@@ -138,8 +133,6 @@ def cli_detect(argv: list[str] | None = None) -> int:
         ),
         help="Show version information and exit.",
     )
-
-    args = parser.parse_args(argv)
 
     if args.replace is True and args.normalize is False:
         if args.files:
@@ -256,8 +249,6 @@ def cli_detect(argv: list[str] | None = None) -> int:
                     if my_file.closed is False:
                         my_file.close()
                     continue
-
-                dir_path = dirname(realpath(my_file.name))
                 file_name = basename(realpath(my_file.name))
 
                 o_: list[str] = file_name.split(".")
