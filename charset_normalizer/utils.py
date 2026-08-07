@@ -68,10 +68,6 @@ def unicode_range(character: str) -> str | None:
 
 @lru_cache(maxsize=UTF8_MAXIMAL_ALLOCATION)
 def is_latin(character: str) -> bool:
-    try:
-        description: str = unicodedata.name(character)
-    except ValueError:
-        return False
     return "LATIN" in description
 
 
