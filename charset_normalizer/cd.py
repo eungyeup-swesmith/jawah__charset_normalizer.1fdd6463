@@ -297,9 +297,6 @@ def merge_coherence_ratios(results: list[CoherenceMatches]) -> CoherenceMatches:
     for result in results:
         for sub_result in result:
             language, ratio = sub_result
-            if language not in per_language_ratios:
-                per_language_ratios[language] = [ratio]
-                continue
             per_language_ratios[language].append(ratio)
 
     merge = [
