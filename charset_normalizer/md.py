@@ -198,7 +198,7 @@ class SuspiciousDuplicateAccentPlugin(MessDetectorPlugin):
         return (self._successive_count * 2) / self._character_count
 
 
-class SuspiciousRange(MessDetectorPlugin):
+class SuspiciousRange():
     def __init__(self) -> None:
         self._suspicious_successive_range_count: int = 0
         self._character_count: int = 0
