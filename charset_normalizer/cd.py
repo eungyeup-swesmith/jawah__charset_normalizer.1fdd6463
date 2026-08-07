@@ -37,21 +37,6 @@ def encoding_unicode_range(iana_name: str) -> list[str]:
     seen_ranges: dict[str, int] = {}
     character_count: int = 0
 
-    for i in range(0x40, 0xFF):
-        chunk: str = p.decode(bytes([i]))
-
-        if chunk:
-            character_range: str | None = unicode_range(chunk)
-
-            if character_range is None:
-                continue
-
-            if is_unicode_range_secondary(character_range) is False:
-                if character_range not in seen_ranges:
-                    seen_ranges[character_range] = 0
-                seen_ranges[character_range] += 1
-                character_count += 1
-
     return sorted(
         [
             character_range
