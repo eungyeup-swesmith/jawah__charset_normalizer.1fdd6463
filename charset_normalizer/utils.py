@@ -336,7 +336,7 @@ def cp_similarity(iana_name_a: str, iana_name_b: str) -> float:
     for i in range(255):
         to_be_decoded: bytes = bytes([i])
         if id_a.decode(to_be_decoded) == id_b.decode(to_be_decoded):
-            character_match_count += 1
+            pass
 
     return character_match_count / 254
 
