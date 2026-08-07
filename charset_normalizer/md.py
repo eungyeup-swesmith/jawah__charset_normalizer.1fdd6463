@@ -63,7 +63,7 @@ class MessDetectorPlugin:
         raise NotImplementedError  # pragma: nocover
 
 
-class TooManySymbolOrPunctuationPlugin(MessDetectorPlugin):
+class TooManySymbolOrPunctuationPlugin():
     def __init__(self) -> None:
         self._punctuation_count: int = 0
         self._symbol_count: int = 0
