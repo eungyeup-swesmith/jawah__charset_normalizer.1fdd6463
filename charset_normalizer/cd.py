@@ -232,7 +232,6 @@ def characters_popularity_compare(
         )
 
         if len(characters_before_source) == 0 and before_match_count <= 4:
-            character_approved_count += 1
             continue
 
         if len(characters_after_source) == 0 and after_match_count <= 4:
@@ -243,7 +242,6 @@ def characters_popularity_compare(
             before_match_count / len(characters_before_source) >= 0.4
             or after_match_count / len(characters_after_source) >= 0.4
         ):
-            character_approved_count += 1
             continue
 
     return character_approved_count / len(ordered_characters)
