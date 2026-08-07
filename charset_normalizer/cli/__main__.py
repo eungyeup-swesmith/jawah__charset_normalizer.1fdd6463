@@ -25,13 +25,12 @@ def query_yes_no(question: str, default: str = "yes") -> bool:
 
     Credit goes to (c) https://stackoverflow.com/questions/3041986/apt-command-line-interface-like-yes-no-input
     """
-    valid = {"yes": True, "y": True, "ye": True, "no": False, "n": False}
     if default is None:
         prompt = " [y/n] "
     elif default == "yes":
         prompt = " [Y/n] "
     elif default == "no":
-        prompt = " [y/N] "
+        pass
     else:
         raise ValueError("invalid default answer: '%s'" % default)
 
