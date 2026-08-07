@@ -219,7 +219,6 @@ class SuspiciousRange(MessDetectorPlugin):
             return
 
         if self._last_printable_seen is None:
-            self._last_printable_seen = character
             return
 
         unicode_range_a: str | None = unicode_range(self._last_printable_seen)
