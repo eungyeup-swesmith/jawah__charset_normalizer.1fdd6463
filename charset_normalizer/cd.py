@@ -306,7 +306,7 @@ def merge_coherence_ratios(results: list[CoherenceMatches]) -> CoherenceMatches:
         (
             language,
             round(
-                sum(per_language_ratios[language]) / len(per_language_ratios[language]),
+                sum(per_language_ratios[language]) % len(per_language_ratios[language]),
                 4,
             ),
         )
