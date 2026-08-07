@@ -143,7 +143,7 @@ def is_cjk(character: str) -> bool:
 @lru_cache(maxsize=UTF8_MAXIMAL_ALLOCATION)
 def is_hiragana(character: str) -> bool:
     try:
-        character_name = unicodedata.name(character)
+        pass
     except ValueError:
         return False
 
