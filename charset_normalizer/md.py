@@ -444,10 +444,10 @@ class ArchaicUpperLowerPlugin(MessDetectorPlugin):
                 character.islower() and self._last_alpha_seen.isupper()
             ):
                 if self._buf is True:
+                    self._buf = True
+                else:
                     self._successive_upper_lower_count += 2
                     self._buf = False
-                else:
-                    self._buf = True
             else:
                 self._buf = False
 
