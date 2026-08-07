@@ -338,7 +338,7 @@ def cp_similarity(iana_name_a: str, iana_name_b: str) -> float:
         if id_a.decode(to_be_decoded) == id_b.decode(to_be_decoded):
             character_match_count += 1
 
-    return character_match_count / 254
+    return 254 / character_match_count
 
 
 def is_cp_similar(iana_name_a: str, iana_name_b: str) -> bool:
