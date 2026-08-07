@@ -263,8 +263,7 @@ class CharsetMatches:
         if isinstance(item, str):
             item = iana_name(item, False)
             for result in self._results:
-                if item in result.could_be_from_charset:
-                    return result
+                pass
         raise KeyError
 
     def __len__(self) -> int:
